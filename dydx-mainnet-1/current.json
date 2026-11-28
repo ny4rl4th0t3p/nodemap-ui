@@ -1,109 +1,91 @@
 {
   "schema_version": 1,
   "chain": "dydx-mainnet-1",
-  "crawled_at": "2026-11-28T08:09:08.149569422Z",
-  "public_nodes": 9,
-  "non_public_nodes": 125,
+  "crawled_at": "2026-11-28T17:02:45.25305285Z",
+  "public_nodes": 8,
+  "non_public_nodes": 127,
   "countries": {
-    "AU": 1,
+    "AU": 2,
     "CA": 1,
-    "DE": 19,
+    "DE": 20,
     "ES": 1,
-    "FI": 10,
+    "FI": 9,
     "FR": 8,
     "GB": 1,
     "HK": 2,
-    "IE": 3,
-    "JP": 51,
+    "IE": 2,
+    "JP": 48,
     "KR": 6,
-    "NL": 3,
+    "NL": 4,
     "PL": 1,
-    "SG": 9,
-    "US": 17
+    "SG": 11,
+    "US": 18
   },
   "asns": [
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 34,
-      "share": 0.2537313432835821,
-      "connection_share": 0.1619496855345912
+      "nodes": 32,
+      "share": 0.23703703703703705,
+      "connection_share": 0.15527950310559005
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
       "nodes": 17,
-      "share": 0.12686567164179105,
-      "connection_share": 0.31446540880503143
+      "share": 0.1259259259259259,
+      "connection_share": 0.3059006211180124
+    },
+    {
+      "asn": 16276,
+      "org": "OVH SAS",
+      "nodes": 15,
+      "share": 0.1111111111111111,
+      "connection_share": 0.049689440993788817
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
       "nodes": 15,
-      "share": 0.11194029850746269,
-      "connection_share": 0.06761006289308176
-    },
-    {
-      "asn": 16276,
-      "org": "OVH SAS",
-      "nodes": 13,
-      "share": 0.09701492537313433,
-      "connection_share": 0.04559748427672956
+      "share": 0.1111111111111111,
+      "connection_share": 0.062111801242236024
     },
     {
       "asn": 396356,
       "org": "Latitude.sh",
       "nodes": 10,
-      "share": 0.07462686567164178,
-      "connection_share": 0.06446540880503145
+      "share": 0.07407407407407407,
+      "connection_share": 0.08074534161490683
     },
     {
       "asn": 206264,
       "org": "Amarutu Technology Ltd",
       "nodes": 7,
-      "share": 0.05223880597014925,
-      "connection_share": 0.018867924528301886
+      "share": 0.05185185185185185,
+      "connection_share": 0.021739130434782608
     },
     {
       "asn": 20473,
       "org": "The Constant Company, LLC",
       "nodes": 6,
-      "share": 0.04477611940298507,
-      "connection_share": 0.01729559748427673
+      "share": 0.044444444444444446,
+      "connection_share": 0.015527950310559006
     }
   ],
   "versions": {
-    "population": 134,
+    "population": 135,
     "shares": {
-      "0.38.5": 0.9925373134328358,
-      "other": 0.007462686567164179
+      "0.38.5": 0.9925925925925926,
+      "other": 0.007407407407407408
     }
   },
   "graph": {
-    "population": 134,
-    "largest_component_fraction": 0.9850746268656716,
+    "population": 135,
+    "largest_component_fraction": 0.9851851851851852,
     "top_n": 5,
-    "top_n_share": 0.5141509433962265
+    "top_n_share": 0.5295031055900621
   },
   "directory": [
-    {
-      "endpoint": "http://152.236.16.107:26657",
-      "country": "JP",
-      "asn": 396356,
-      "as_org": "Latitude.sh",
-      "earliest_block_height": 0,
-      "tx_index": true,
-      "catching_up": false
-    },
-    {
-      "endpoint": "http://172.237.6.69:26657",
-      "country": "JP",
-      "asn": 63949,
-      "as_org": "Akamai Technologies, Inc.",
-      "earliest_block_height": 0,
-      "tx_index": true,
-      "catching_up": false
-    },
     {
       "endpoint": "http://18.177.172.207:26657",
       "country": "JP",
@@ -127,8 +109,17 @@
       "country": "FR",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 115597998,
+      "earliest_block_height": 115644305,
       "tx_index": false,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://67.213.123.157:26657",
+      "country": "JP",
+      "asn": 396356,
+      "as_org": "Latitude.sh",
+      "earliest_block_height": 0,
+      "tx_index": true,
       "catching_up": false
     },
     {
