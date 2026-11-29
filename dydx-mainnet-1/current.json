@@ -1,91 +1,99 @@
 {
   "schema_version": 1,
   "chain": "dydx-mainnet-1",
-  "crawled_at": "2026-11-28T17:02:45.25305285Z",
-  "public_nodes": 8,
-  "non_public_nodes": 127,
+  "crawled_at": "2026-11-29T01:28:34.431451572Z",
+  "public_nodes": 7,
+  "non_public_nodes": 108,
   "countries": {
     "AU": 2,
     "CA": 1,
-    "DE": 20,
+    "DE": 16,
     "ES": 1,
     "FI": 9,
-    "FR": 8,
-    "GB": 1,
+    "FR": 5,
     "HK": 2,
     "IE": 2,
-    "JP": 48,
-    "KR": 6,
-    "NL": 4,
+    "JP": 45,
+    "KR": 3,
+    "NL": 2,
     "PL": 1,
-    "SG": 11,
-    "US": 18
+    "SG": 8,
+    "US": 17
   },
   "asns": [
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 32,
-      "share": 0.23703703703703705,
-      "connection_share": 0.15527950310559005
+      "nodes": 26,
+      "share": 0.22608695652173913,
+      "connection_share": 0.17115384615384616
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
       "nodes": 17,
-      "share": 0.1259259259259259,
-      "connection_share": 0.3059006211180124
-    },
-    {
-      "asn": 16276,
-      "org": "OVH SAS",
-      "nodes": 15,
-      "share": 0.1111111111111111,
-      "connection_share": 0.049689440993788817
+      "share": 0.14782608695652175,
+      "connection_share": 0.3192307692307692
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
-      "nodes": 15,
-      "share": 0.1111111111111111,
-      "connection_share": 0.062111801242236024
+      "nodes": 13,
+      "share": 0.11304347826086956,
+      "connection_share": 0.05576923076923077
+    },
+    {
+      "asn": 16276,
+      "org": "OVH SAS",
+      "nodes": 10,
+      "share": 0.08695652173913043,
+      "connection_share": 0.025
     },
     {
       "asn": 396356,
       "org": "Latitude.sh",
-      "nodes": 10,
-      "share": 0.07407407407407407,
-      "connection_share": 0.08074534161490683
-    },
-    {
-      "asn": 206264,
-      "org": "Amarutu Technology Ltd",
-      "nodes": 7,
-      "share": 0.05185185185185185,
-      "connection_share": 0.021739130434782608
+      "nodes": 8,
+      "share": 0.06956521739130435,
+      "connection_share": 0.021153846153846155
     },
     {
       "asn": 20473,
       "org": "The Constant Company, LLC",
       "nodes": 6,
-      "share": 0.044444444444444446,
-      "connection_share": 0.015527950310559006
+      "share": 0.05217391304347826,
+      "connection_share": 0.015384615384615385
+    },
+    {
+      "asn": 206264,
+      "org": "Amarutu Technology Ltd",
+      "nodes": 6,
+      "share": 0.05217391304347826,
+      "connection_share": 0.026923076923076925
     }
   ],
   "versions": {
-    "population": 135,
+    "population": 115,
     "shares": {
-      "0.38.5": 0.9925925925925926,
-      "other": 0.007407407407407408
+      "0.38.5": 0.9739130434782609,
+      "other": 0.02608695652173913
     }
   },
   "graph": {
-    "population": 135,
-    "largest_component_fraction": 0.9851851851851852,
+    "population": 115,
+    "largest_component_fraction": 0.9826086956521739,
     "top_n": 5,
-    "top_n_share": 0.5295031055900621
+    "top_n_share": 0.5980769230769231
   },
   "directory": [
+    {
+      "endpoint": "http://172.237.6.69:26657",
+      "country": "JP",
+      "asn": 63949,
+      "as_org": "Akamai Technologies, Inc.",
+      "earliest_block_height": 0,
+      "tx_index": true,
+      "catching_up": false
+    },
     {
       "endpoint": "http://18.177.172.207:26657",
       "country": "JP",
@@ -100,24 +108,6 @@
       "country": "FI",
       "asn": 24940,
       "as_org": "Hetzner Online GmbH",
-      "earliest_block_height": 0,
-      "tx_index": true,
-      "catching_up": false
-    },
-    {
-      "endpoint": "http://51.75.129.143:26657",
-      "country": "FR",
-      "asn": 16276,
-      "as_org": "OVH SAS",
-      "earliest_block_height": 115644305,
-      "tx_index": false,
-      "catching_up": false
-    },
-    {
-      "endpoint": "http://67.213.123.157:26657",
-      "country": "JP",
-      "asn": 396356,
-      "as_org": "Latitude.sh",
       "earliest_block_height": 0,
       "tx_index": true,
       "catching_up": false
