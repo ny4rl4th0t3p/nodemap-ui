@@ -1,106 +1,82 @@
 {
   "schema_version": 1,
   "chain": "dydx-mainnet-1",
-  "crawled_at": "2026-11-30T08:47:08.4396878Z",
-  "public_nodes": 8,
-  "non_public_nodes": 123,
+  "crawled_at": "2026-12-01T22:55:23.354929148Z",
+  "public_nodes": 7,
+  "non_public_nodes": 120,
   "countries": {
-    "AU": 1,
+    "AU": 2,
     "CA": 1,
     "DE": 22,
-    "ES": 1,
-    "FI": 10,
-    "FR": 9,
+    "FI": 7,
+    "FR": 8,
     "GB": 1,
-    "HK": 2,
-    "IE": 3,
-    "JP": 46,
-    "KR": 6,
-    "NL": 2,
-    "SG": 7,
-    "US": 19
+    "HK": 1,
+    "IE": 4,
+    "JP": 49,
+    "KR": 3,
+    "NL": 3,
+    "SG": 9,
+    "US": 16
   },
   "asns": [
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 30,
-      "share": 0.22900763358778625,
-      "connection_share": 0.1540880503144654
-    },
-    {
-      "asn": 24940,
-      "org": "Hetzner Online GmbH",
-      "nodes": 19,
-      "share": 0.1450381679389313,
-      "connection_share": 0.3081761006289308
+      "nodes": 29,
+      "share": 0.2283464566929134,
+      "connection_share": 0.1649122807017544
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
-      "nodes": 17,
-      "share": 0.1297709923664122,
-      "connection_share": 0.07547169811320754
+      "nodes": 18,
+      "share": 0.14173228346456693,
+      "connection_share": 0.07017543859649122
     },
     {
       "asn": 16276,
       "org": "OVH SAS",
-      "nodes": 13,
-      "share": 0.09923664122137404,
-      "connection_share": 0.04559748427672956
+      "nodes": 15,
+      "share": 0.11811023622047244,
+      "connection_share": 0.05087719298245614
+    },
+    {
+      "asn": 24940,
+      "org": "Hetzner Online GmbH",
+      "nodes": 15,
+      "share": 0.11811023622047244,
+      "connection_share": 0.3280701754385965
     },
     {
       "asn": 396356,
       "org": "Latitude.sh",
-      "nodes": 10,
-      "share": 0.07633587786259542,
-      "connection_share": 0.06289308176100629
+      "nodes": 12,
+      "share": 0.09448818897637795,
+      "connection_share": 0.031578947368421054
     },
     {
       "asn": 206264,
       "org": "Amarutu Technology Ltd",
-      "nodes": 7,
-      "share": 0.05343511450381679,
-      "connection_share": 0.0220125786163522
-    },
-    {
-      "asn": 14618,
-      "org": "Amazon.com, Inc.",
-      "nodes": 5,
-      "share": 0.03816793893129771,
-      "connection_share": 0.007861635220125786
-    },
-    {
-      "asn": 20473,
-      "org": "The Constant Company, LLC",
-      "nodes": 5,
-      "share": 0.03816793893129771,
-      "connection_share": 0.012578616352201259
+      "nodes": 6,
+      "share": 0.047244094488188976,
+      "connection_share": 0.017543859649122806
     }
   ],
   "versions": {
-    "population": 131,
+    "population": 127,
     "shares": {
-      "0.38.5": 0.9923664122137404,
-      "other": 0.007633587786259542
+      "0.38.5": 0.984251968503937,
+      "other": 0.015748031496062992
     }
   },
   "graph": {
-    "population": 131,
-    "largest_component_fraction": 0.9847328244274809,
+    "population": 127,
+    "largest_component_fraction": 0.984251968503937,
     "top_n": 5,
-    "top_n_share": 0.5455974842767296
+    "top_n_share": 0.5894736842105263
   },
   "directory": [
-    {
-      "endpoint": "http://152.236.16.107:26657",
-      "country": "JP",
-      "asn": 396356,
-      "as_org": "Latitude.sh",
-      "earliest_block_height": 0,
-      "tx_index": true,
-      "catching_up": false
-    },
     {
       "endpoint": "http://18.177.172.207:26657",
       "country": "JP",
@@ -124,7 +100,7 @@
       "country": "FR",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 115864200,
+      "earliest_block_height": 116080969,
       "tx_index": false,
       "catching_up": false
     },
@@ -148,7 +124,7 @@
     },
     {
       "endpoint": "https://dydx-rpc.publicnode.com:443",
-      "country": "CA",
+      "country": "US",
       "asn": 13335,
       "as_org": "Cloudflare, Inc.",
       "earliest_block_height": 101853981,
