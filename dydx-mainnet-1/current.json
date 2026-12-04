@@ -1,23 +1,22 @@
 {
   "schema_version": 1,
   "chain": "dydx-mainnet-1",
-  "crawled_at": "2026-12-04T13:58:11.595893141Z",
+  "crawled_at": "2026-12-04T23:24:14.06182226Z",
   "public_nodes": 8,
   "non_public_nodes": 126,
   "countries": {
     "AU": 2,
     "DE": 23,
     "FI": 7,
-    "FR": 5,
+    "FR": 6,
     "HK": 2,
     "IE": 4,
-    "JP": 56,
+    "JP": 57,
     "KR": 3,
-    "NL": 4,
+    "NL": 3,
     "PL": 1,
-    "SG": 7,
-    "TH": 1,
-    "US": 18
+    "SG": 6,
+    "US": 19
   },
   "asns": [
     {
@@ -25,49 +24,56 @@
       "org": "Amazon.com, Inc.",
       "nodes": 29,
       "share": 0.21641791044776118,
-      "connection_share": 0.152317880794702
+      "connection_share": 0.15476190476190477
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
       "nodes": 18,
       "share": 0.13432835820895522,
-      "connection_share": 0.31125827814569534
+      "connection_share": 0.3231292517006803
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
       "nodes": 15,
       "share": 0.11194029850746269,
-      "connection_share": 0.06456953642384106
+      "connection_share": 0.05952380952380952
     },
     {
       "asn": 396356,
       "org": "Latitude.sh",
       "nodes": 11,
       "share": 0.08208955223880597,
-      "connection_share": 0.06622516556291391
+      "connection_share": 0.04591836734693878
     },
     {
       "asn": 16276,
       "org": "OVH SAS",
       "nodes": 10,
       "share": 0.07462686567164178,
-      "connection_share": 0.0380794701986755
+      "connection_share": 0.04251700680272109
+    },
+    {
+      "asn": 20473,
+      "org": "The Constant Company, LLC",
+      "nodes": 7,
+      "share": 0.05223880597014925,
+      "connection_share": 0.013605442176870748
     },
     {
       "asn": 206264,
       "org": "Amarutu Technology Ltd",
       "nodes": 7,
       "share": 0.05223880597014925,
-      "connection_share": 0.02152317880794702
+      "connection_share": 0.02040816326530612
     },
     {
-      "asn": 20473,
-      "org": "The Constant Company, LLC",
-      "nodes": 6,
-      "share": 0.04477611940298507,
-      "connection_share": 0.011589403973509934
+      "asn": 14618,
+      "org": "Amazon.com, Inc.",
+      "nodes": 5,
+      "share": 0.03731343283582089,
+      "connection_share": 0.01020408163265306
     }
   ],
   "versions": {
@@ -81,7 +87,7 @@
     "population": 134,
     "largest_component_fraction": 0.9850746268656716,
     "top_n": 5,
-    "top_n_share": 0.5662251655629139
+    "top_n_share": 0.5714285714285714
   },
   "directory": [
     {
@@ -107,7 +113,7 @@
       "country": "FR",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 116440772,
+      "earliest_block_height": 116497670,
       "tx_index": false,
       "catching_up": false
     },
