@@ -1,72 +1,259 @@
 {
   "schema_version": 1,
   "chain": "injective-1",
-  "crawled_at": "2026-12-08T15:45:52.96079034Z",
-  "public_nodes": 4,
-  "non_public_nodes": 57,
+  "crawled_at": "2026-12-09T02:01:01.705564777Z",
+  "public_nodes": 20,
+  "non_public_nodes": 298,
   "countries": {
-    "DE": 14,
-    "FI": 6,
-    "FR": 6,
-    "GB": 1,
-    "HK": 1,
-    "JP": 4,
-    "KR": 5,
+    "AE": 1,
+    "BE": 1,
+    "CA": 4,
+    "DE": 67,
+    "FI": 23,
+    "FR": 24,
+    "GB": 3,
+    "HK": 9,
+    "IE": 4,
+    "JP": 79,
+    "KR": 10,
+    "MX": 1,
+    "NL": 1,
     "PL": 1,
-    "SG": 2,
-    "US": 20
+    "RO": 3,
+    "SG": 12,
+    "SY": 1,
+    "US": 73
   },
   "asns": [
     {
-      "asn": 395201,
-      "org": "Allnodes Inc",
-      "nodes": 10,
-      "share": 0.16393442622950818,
-      "connection_share": 0.02654867256637168
-    },
-    {
       "asn": 16276,
       "org": "OVH SAS",
-      "nodes": 9,
-      "share": 0.14754098360655737,
-      "connection_share": 0.024336283185840708
-    },
-    {
-      "asn": 20326,
-      "org": "TeraSwitch Networks Inc.",
-      "nodes": 9,
-      "share": 0.14754098360655737,
-      "connection_share": 0.01991150442477876
+      "nodes": 61,
+      "share": 0.1918238993710692,
+      "connection_share": 0.21904761904761905
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
-      "nodes": 9,
-      "share": 0.14754098360655737,
-      "connection_share": 0.17256637168141592
+      "nodes": 44,
+      "share": 0.13836477987421383,
+      "connection_share": 0.28095238095238095
     },
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 5,
-      "share": 0.08196721311475409,
-      "connection_share": 0.015486725663716814
+      "nodes": 39,
+      "share": 0.12264150943396226,
+      "connection_share": 0.04484126984126984
+    },
+    {
+      "asn": 395201,
+      "org": "Allnodes Inc",
+      "nodes": 35,
+      "share": 0.11006289308176101,
+      "connection_share": 0.06388888888888888
+    },
+    {
+      "asn": 20326,
+      "org": "TeraSwitch Networks Inc.",
+      "nodes": 27,
+      "share": 0.08490566037735849,
+      "connection_share": 0.05515873015873016
+    },
+    {
+      "asn": 14618,
+      "org": "Amazon.com, Inc.",
+      "nodes": 14,
+      "share": 0.0440251572327044,
+      "connection_share": 0.011507936507936509
+    },
+    {
+      "asn": 210162,
+      "org": "UAB Cherry Servers",
+      "nodes": 13,
+      "share": 0.040880503144654086,
+      "connection_share": 0.04325396825396825
+    },
+    {
+      "asn": 396356,
+      "org": "Latitude.sh",
+      "nodes": 11,
+      "share": 0.03459119496855346,
+      "connection_share": 0.0503968253968254
+    },
+    {
+      "asn": 3786,
+      "org": "LG DACOM Corporation",
+      "nodes": 7,
+      "share": 0.0220125786163522,
+      "connection_share": 0.012301587301587301
+    },
+    {
+      "asn": 45102,
+      "org": "Alibaba (US) Technology Co., Ltd.",
+      "nodes": 7,
+      "share": 0.0220125786163522,
+      "connection_share": 0.00753968253968254
     }
   ],
   "versions": {
-    "population": 61,
+    "population": 318,
     "shares": {
-      "1.0.1": 0.9836065573770492,
-      "other": 0.01639344262295082
+      "1.0.1": 0.9905660377358491,
+      "other": 0.009433962264150943
     }
   },
   "graph": {
-    "population": 61,
-    "largest_component_fraction": 0.9508196721311475,
+    "population": 318,
+    "largest_component_fraction": 0.8238993710691824,
     "top_n": 5,
-    "top_n_share": 0.8517699115044248
+    "top_n_share": 0.16706349206349205
   },
   "directory": [
+    {
+      "endpoint": "http://109.109.165.33:26657",
+      "country": "JP",
+      "asn": 210162,
+      "as_org": "UAB Cherry Servers",
+      "earliest_block_height": 193710382,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://109.61.83.155:26657",
+      "country": "JP",
+      "asn": 60068,
+      "as_org": "Datacamp Limited",
+      "earliest_block_height": 193194380,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://136.243.77.235:26657",
+      "country": "DE",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 0,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://145.239.149.149:26657",
+      "country": "DE",
+      "asn": 16276,
+      "as_org": "OVH SAS",
+      "earliest_block_height": 193710363,
+      "tx_index": false,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://15.235.117.212:26672",
+      "country": "CA",
+      "asn": 16276,
+      "as_org": "OVH SAS",
+      "earliest_block_height": 182151998,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://15.235.13.116:11750",
+      "country": "CA",
+      "asn": 16276,
+      "as_org": "OVH SAS",
+      "earliest_block_height": 195010384,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://152.236.11.170:26657",
+      "country": "US",
+      "asn": 396356,
+      "as_org": "Latitude.sh",
+      "earliest_block_height": 176112646,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://178.249.213.216:26657",
+      "country": "JP",
+      "asn": 60068,
+      "as_org": "Datacamp Limited",
+      "earliest_block_height": 193192243,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://37.27.139.246:26657",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 149995337,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://37.27.235.246:26657",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 181026502,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://37.27.58.188:26657",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 181026502,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://57.129.73.88:26657",
+      "country": "DE",
+      "asn": 16276,
+      "as_org": "OVH SAS",
+      "earliest_block_height": 193065510,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://65.109.51.80:11750",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 0,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://65.109.69.143:13021",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 0,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://72.251.11.205:26672",
+      "country": "CA",
+      "asn": 16276,
+      "as_org": "OVH SAS",
+      "earliest_block_height": 182151998,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "https://injective-rpc.highstakes.ch",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 194287401,
+      "tx_index": true,
+      "catching_up": false
+    },
     {
       "endpoint": "https://injective-rpc.polkachu.com:443",
       "country": "FI",
