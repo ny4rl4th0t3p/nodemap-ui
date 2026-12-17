@@ -1,110 +1,111 @@
 {
   "schema_version": 1,
   "chain": "injective-1",
-  "crawled_at": "2026-12-17T15:16:32.492690639Z",
-  "public_nodes": 16,
-  "non_public_nodes": 226,
+  "crawled_at": "2026-12-17T20:42:41.981159307Z",
+  "public_nodes": 20,
+  "non_public_nodes": 268,
   "countries": {
     "BE": 1,
-    "CA": 3,
-    "DE": 50,
-    "FI": 16,
-    "FR": 16,
-    "GB": 2,
-    "HK": 8,
-    "IE": 2,
-    "JP": 70,
+    "CA": 4,
+    "DE": 66,
+    "FI": 23,
+    "FR": 19,
+    "GB": 4,
+    "HK": 10,
+    "IE": 3,
+    "JP": 77,
     "KR": 9,
     "MX": 1,
+    "PL": 1,
     "RO": 2,
-    "SG": 10,
+    "SG": 11,
     "SY": 1,
-    "US": 50
+    "US": 55
   },
   "asns": [
     {
       "asn": 16276,
       "org": "OVH SAS",
-      "nodes": 41,
-      "share": 0.16942148760330578,
-      "connection_share": 0.2314487632508834
+      "nodes": 49,
+      "share": 0.1701388888888889,
+      "connection_share": 0.22273190621814476
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
-      "nodes": 34,
-      "share": 0.14049586776859505,
-      "connection_share": 0.22084805653710246
+      "nodes": 46,
+      "share": 0.1597222222222222,
+      "connection_share": 0.29357798165137616
     },
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 26,
-      "share": 0.10743801652892562,
-      "connection_share": 0.054770318021201414
+      "nodes": 30,
+      "share": 0.10416666666666667,
+      "connection_share": 0.05555555555555555
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
-      "nodes": 25,
-      "share": 0.10330578512396695,
-      "connection_share": 0.038869257950530034
+      "nodes": 29,
+      "share": 0.10069444444444445,
+      "connection_share": 0.05606523955147808
     },
     {
       "asn": 20326,
       "org": "TeraSwitch Networks Inc.",
       "nodes": 24,
-      "share": 0.09917355371900827,
-      "connection_share": 0.054770318021201414
+      "share": 0.08333333333333333,
+      "connection_share": 0.046890927624872576
     },
     {
       "asn": 210162,
       "org": "UAB Cherry Servers",
+      "nodes": 14,
+      "share": 0.04861111111111111,
+      "connection_share": 0.05963302752293578
+    },
+    {
+      "asn": 14618,
+      "org": "Amazon.com, Inc.",
       "nodes": 13,
-      "share": 0.05371900826446281,
-      "connection_share": 0.05565371024734982
+      "share": 0.04513888888888889,
+      "connection_share": 0.0163098878695209
     },
     {
       "asn": 396356,
       "org": "Latitude.sh",
+      "nodes": 9,
+      "share": 0.03125,
+      "connection_share": 0.046381243628950054
+    },
+    {
+      "asn": 963,
+      "org": "N963",
       "nodes": 8,
-      "share": 0.03305785123966942,
-      "connection_share": 0.06537102473498234
+      "share": 0.027777777777777776,
+      "connection_share": 0.016819571865443424
     },
     {
-      "asn": 45102,
-      "org": "Alibaba (US) Technology Co., Ltd.",
-      "nodes": 7,
-      "share": 0.028925619834710745,
-      "connection_share": 0.012367491166077738
-    },
-    {
-      "asn": 132203,
-      "org": "Shenzhen Tencent Computer Systems Company Limited",
-      "nodes": 7,
-      "share": 0.028925619834710745,
-      "connection_share": 0.013250883392226149
-    },
-    {
-      "asn": 396982,
-      "org": "Google LLC",
-      "nodes": 7,
-      "share": 0.028925619834710745,
-      "connection_share": 0.012367491166077738
+      "asn": 60068,
+      "org": "Datacamp Limited",
+      "nodes": 8,
+      "share": 0.027777777777777776,
+      "connection_share": 0.058613659531090725
     }
   ],
   "versions": {
-    "population": 242,
+    "population": 288,
     "shares": {
-      "1.0.1": 0.9793388429752066,
-      "other": 0.02066115702479339
+      "1.0.1": 0.9722222222222222,
+      "other": 0.027777777777777776
     }
   },
   "graph": {
-    "population": 242,
-    "largest_component_fraction": 0.9214876033057852,
+    "population": 288,
+    "largest_component_fraction": 0.9131944444444444,
     "top_n": 5,
-    "top_n_share": 0.23233215547703182
+    "top_n_share": 0.1763506625891947
   },
   "directory": [
     {
@@ -112,7 +113,7 @@
       "country": "JP",
       "asn": 210162,
       "as_org": "UAB Cherry Servers",
-      "earliest_block_height": 194922999,
+      "earliest_block_height": 194955322,
       "tx_index": true,
       "catching_up": false
     },
@@ -121,7 +122,16 @@
       "country": "JP",
       "asn": 60068,
       "as_org": "Datacamp Limited",
-      "earliest_block_height": 193194380,
+      "earliest_block_height": 0,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
+      "endpoint": "http://136.243.77.235:26657",
+      "country": "DE",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 0,
       "tx_index": true,
       "catching_up": false
     },
@@ -130,7 +140,7 @@
       "country": "DE",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 194922999,
+      "earliest_block_height": 194955284,
       "tx_index": false,
       "catching_up": false
     },
@@ -148,9 +158,9 @@
       "country": "CA",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 196222999,
+      "earliest_block_height": 196239357,
       "tx_index": true,
-      "catching_up": false
+      "catching_up": true
     },
     {
       "endpoint": "http://152.236.11.170:26657",
@@ -175,7 +185,7 @@
       "country": "JP",
       "asn": 60068,
       "as_org": "Datacamp Limited",
-      "earliest_block_height": 193192243,
+      "earliest_block_height": 0,
       "tx_index": true,
       "catching_up": false
     },
@@ -198,6 +208,15 @@
       "catching_up": false
     },
     {
+      "endpoint": "http://37.27.58.188:26657",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 181026502,
+      "tx_index": true,
+      "catching_up": false
+    },
+    {
       "endpoint": "http://57.129.73.88:26657",
       "country": "DE",
       "asn": 16276,
@@ -208,6 +227,15 @@
     },
     {
       "endpoint": "http://65.109.51.80:11750",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 0,
+      "tx_index": true,
+      "catching_up": true
+    },
+    {
+      "endpoint": "http://65.109.69.143:13021",
       "country": "FI",
       "asn": 24940,
       "as_org": "Hetzner Online GmbH",
