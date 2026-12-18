@@ -49,7 +49,7 @@ jobs:
               test -f "site/$ref" || { echo "$page: missing asset $ref"; exit 1; }
             done
           done
-          for f in world.topo.json iso-a2.json app.js style.css takedown.html; do
+          for f in world.topo.json iso-a2.json app.js adoption.js style.css takedown.html; do
             test -f "site/$f" || { echo "missing site/$f"; exit 1; }
           done
       - name: report atlas coverage (small territories are absent at 110m; informational)
@@ -64,6 +64,16 @@ jobs:
               "atlas features without an iso-a2 entry: "
               + ([$ids[] | select(. as $id | $vals | index($id) | not)] | join(" "))
           ' site/iso-a2.json
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: adoption chart data
+        run: node --test site/adoption.test.mjs
 
   tools:
     runs-on: ubuntu-latest

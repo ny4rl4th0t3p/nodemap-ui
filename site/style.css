@@ -73,6 +73,12 @@ a { color: var(--blue); }
 #adoption .line { fill: none; stroke: var(--blue); stroke-width: 2; }
 #adoption .hover line { stroke: var(--muted); stroke-dasharray: 3 3; }
 #adoption .line.alt { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#adoption .line.s2 { stroke-dasharray: 0.5 3; stroke-linecap: round; stroke-width: 2; }
+#adoption .line.s3 { stroke-dasharray: 8 3 1 3; }
+#adoption .series { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#adoption .series li { display: flex; align-items: center; gap: 6px; }
+#adoption .series li[title] { cursor: help; }
+#adoption .series svg { width: 24px; height: 10px; }
 #adoption .hover circle { fill: var(--blue); stroke: var(--card); stroke-width: 1.5; }
 #adoption .hover circle.alt { fill: var(--muted); }
 #adoption .hover text { fill: var(--text); font-weight: 500; }
