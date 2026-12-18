@@ -57,6 +57,8 @@ a { color: var(--blue); }
 .bars { list-style: none; margin: 0; padding: 0; }
 .bars li { display: grid; grid-template-columns: 130px 1fr 96px; align-items: center; gap: 12px; padding: 7px 0; font-size: 15px; }
 .bars li > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bars .name, .bars .tag { display: block; overflow: hidden; text-overflow: ellipsis; }
+.bars .tag { font-size: 12px; color: var(--muted); }
 .bars .track { display: block; height: 9px; background: #eef1f5; border-radius: 5px; overflow: hidden; }
 .bars .fill { display: block; height: 100%; border-radius: 5px; }
 .bars.blue .fill { background: var(--blue); }

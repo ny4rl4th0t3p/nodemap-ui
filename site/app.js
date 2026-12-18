@@ -3,6 +3,7 @@
 // library: the atlas is decoded and projected here, the chart is plain SVG.
 
 import { HOUR, DAY, windowFor, bucketize, pickVersions, axisTicks } from "./adoption.js";
+import { asnLabels } from "./asns.js";
 
 const SCHEMA = 1;
 
@@ -190,11 +191,19 @@ function renderMap(cur, atlas, isoA2) {
 
 // ---- bar lists --------------------------------------------------------------
 
-function bar(label, share, value, title) {
+// bar draws one row. A tag goes on its own line under the label, so the
+// label's ellipsis cannot cut it off.
+function bar(label, share, value, title, tag) {
   const li = document.createElement("li");
   if (title) li.title = title;
   li.innerHTML = `<span></span><span class="track"><span class="fill"></span></span><span class="value"></span>`;
-  li.children[0].textContent = label;
+  if (tag) {
+    li.children[0].innerHTML = `<span class="name"></span><small class="tag"></small>`;
+    li.children[0].children[0].textContent = label;
+    li.children[0].children[1].textContent = tag;
+  } else {
+    li.children[0].textContent = label;
+  }
   li.children[1].firstChild.style.width = `${Math.max(0, Math.min(1, share)) * 100}%`;
   li.children[2].textContent = value;
   return li;
@@ -226,12 +235,13 @@ function renderASNs(cur) {
   const listedConn = rows.reduce((s, r) => s + (r.connection_share || 0), 0);
   const top = rows.length ? rows[0].nodes : 1;
   const value = (nodes, conn) => hasConn ? `${fmt(nodes)} · ${pct(conn)}` : fmt(nodes);
-  for (const r of rows) {
+  const labels = asnLabels(rows);
+  rows.forEach((r, i) => {
     const title = hasConn
       ? `AS${r.asn}: ${fmt(r.nodes)} nodes, ${pct(r.connection_share || 0)} of reported connections`
       : `AS${r.asn}`;
-    list.appendChild(bar(r.org || `AS${r.asn}`, r.nodes / top, value(r.nodes, r.connection_share || 0), title));
-  }
+    list.appendChild(bar(labels[i].name, r.nodes / top, value(r.nodes, r.connection_share || 0), title, labels[i].tag));
+  });
   const other = observed - listed;
   if (other > 0) {
     list.appendChild(bar("Other", other / top, value(other, Math.max(0, 1 - listedConn)),
