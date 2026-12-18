@@ -2,9 +2,10 @@
 // the crawler withheld: no per-node version, no cross-tabs, no graph. No
 // library: the atlas is decoded and projected here, the chart is plain SVG.
 
+import { HOUR, DAY, windowFor, bucketize, pickVersions, axisTicks } from "./adoption.js";
+import { asnLabels } from "./asns.js";
+
 const SCHEMA = 1;
-const HOUR = 3600 * 1000;
-const DAY = 24 * HOUR;
 
 const $ = (id) => document.getElementById(id);
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
@@ -158,11 +159,11 @@ function pathFor(polygons) {
     splitAntimeridian(ring).map((piece) => `M${piece.map(project).join("L")}Z`).join("")).join("")).join("");
 }
 
+// shade mixes the accent into the sheet: 10% for the fewest nodes, all
+// accent for the most. Written with the colour variables, so the map follows
+// the theme when it changes, with no redraw.
 function shade(t) {
-  // light #e8eefb → deep #1e40af
-  const a = [232, 238, 251], b = [30, 64, 175];
-  const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  return `rgb(${c.join(",")})`;
+  return `color-mix(in oklab, var(--accent) ${(10 + 90 * t).toFixed(1)}%, var(--sheet))`;
 }
 
 function renderMap(cur, atlas, isoA2) {
@@ -178,7 +179,8 @@ function renderMap(cur, atlas, isoA2) {
     const count = code ? cur.countries[code] || 0 : 0;
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
     p.setAttribute("d", pathFor(c.polygons));
-    p.setAttribute("fill", count ? shade(Math.sqrt(count / max)) : "#f1f3f6");
+    if (count) p.style.fill = shade(Math.sqrt(count / max));
+    else p.setAttribute("class", "none");
     const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
     title.textContent = `${code ? countryName(code) : c.name || c.id}: ${fmt(count)} node${count === 1 ? "" : "s"}`;
     p.appendChild(title);
@@ -190,11 +192,19 @@ function renderMap(cur, atlas, isoA2) {
 
 // ---- bar lists --------------------------------------------------------------
 
-function bar(label, share, value, title) {
+// bar draws one row. A tag goes on its own line under the label, so the
+// label's ellipsis cannot cut it off.
+function bar(label, share, value, title, tag) {
   const li = document.createElement("li");
   if (title) li.title = title;
   li.innerHTML = `<span></span><span class="track"><span class="fill"></span></span><span class="value"></span>`;
-  li.children[0].textContent = label;
+  if (tag) {
+    li.children[0].innerHTML = `<span class="name"></span><small class="tag"></small>`;
+    li.children[0].children[0].textContent = label;
+    li.children[0].children[1].textContent = tag;
+  } else {
+    li.children[0].textContent = label;
+  }
   li.children[1].firstChild.style.width = `${Math.max(0, Math.min(1, share)) * 100}%`;
   li.children[2].textContent = value;
   return li;
@@ -226,12 +236,13 @@ function renderASNs(cur) {
   const listedConn = rows.reduce((s, r) => s + (r.connection_share || 0), 0);
   const top = rows.length ? rows[0].nodes : 1;
   const value = (nodes, conn) => hasConn ? `${fmt(nodes)} · ${pct(conn)}` : fmt(nodes);
-  for (const r of rows) {
+  const labels = asnLabels(rows);
+  rows.forEach((r, i) => {
     const title = hasConn
       ? `AS${r.asn}: ${fmt(r.nodes)} nodes, ${pct(r.connection_share || 0)} of reported connections`
       : `AS${r.asn}`;
-    list.appendChild(bar(r.org || `AS${r.asn}`, r.nodes / top, value(r.nodes, r.connection_share || 0), title));
-  }
+    list.appendChild(bar(labels[i].name, r.nodes / top, value(r.nodes, r.connection_share || 0), title, labels[i].tag));
+  });
   const other = observed - listed;
   if (other > 0) {
     list.appendChild(bar("Other", other / top, value(other, Math.max(0, 1 - listedConn)),
@@ -247,16 +258,8 @@ function renderASNs(cur) {
 
 // ---- adoption chart --------------------------------------------------------
 
-// windowFor picks the window and bucket from how much history exists.
-function windowFor(spanMs) {
-  if (spanMs < 12 * HOUR) return null;
-  if (spanMs < 7 * DAY) return { window: spanMs, bucket: HOUR };
-  if (spanMs < 90 * DAY) return { window: 30 * DAY, bucket: 6 * HOUR };
-  return { window: 365 * DAY, bucket: DAY };
-}
-
-// renderAdoption draws the version panels, each the dominant version's
-// share over time. The application panel exists only when the data carries
+// renderAdoption draws the version panels, each the share over time of the
+// leading version and of every version that held a real share in the window. The application panel exists only when the data carries
 // it at all; when the instance withholds it, the block is absent rather
 // than explained.
 function renderAdoption(cur, history) {
@@ -282,8 +285,9 @@ function renderAdoptionBlock(box, title, adoption, history, key) {
   };
   const shares = adoption && adoption.shares;
   if (!shares) { note("Withheld: population below the floor."); return; }
-  // The two largest named versions: during a rollout the runner-up is the
-  // one arriving or the one leaving, and the crossover is the picture.
+  // The leader is today's largest named version. The others come from the
+  // history, not from today: a version that led last month and has since
+  // handed over is part of the picture even if few nodes still run it.
   const named = Object.entries(shares).filter(([v]) => v !== "other").sort((a, b) => b[1] - a[1]);
   if (!named.length) { note("No release version reported by enough nodes."); return; }
   // The window is sized by the panel's whole history, not by one version's:
@@ -294,77 +298,69 @@ function renderAdoptionBlock(box, title, adoption, history, key) {
   const win = windowFor(span);
   if (!win) { note(`Gathering data — ${Math.floor(span / HOUR)} h of history, the chart starts at 12 h.`); return; }
   const end = lines[lines.length - 1].t;
-  const main = { version: named[0][0], pts: bucketize(lines, named[0][0], win, end) };
-  const other = named.length > 1 ? { version: named[1][0], pts: bucketize(lines, named[1][0], win, end) } : null;
-  if (!main.pts.length) { note("Gathering data — first points appear after a few cycles."); return; }
-  block.appendChild(chart(main, other && other.pts.length ? other : null, win));
+  const series = pickVersions(lines, win, end, named[0][0])
+    .map((version) => ({ version, now: shares[version], pts: bucketize(lines, version, win, end) }));
+  if (!series[0].pts.length) { note("Gathering data — first points appear after a few cycles."); return; }
+  block.appendChild(chart(series, win));
+  block.appendChild(seriesLegend(series));
 }
 
-// bucketize averages one version's share per bucket inside the window. A
-// line that does not name the version (below k that run, or before it
-// existed) contributes nothing: the line starts where the version was
-// first named, rather than at a zero it never reported.
-function bucketize(lines, version, win, end) {
-  const start = end - win.window;
-  const buckets = new Map();
-  for (const l of lines) {
-    if (l.t < start || !(version in l.shares)) continue;
-    const k = Math.floor(l.t / win.bucket) * win.bucket;
-    const b = buckets.get(k) || { sum: 0, n: 0 };
-    b.sum += l.shares[version]; b.n += 1;
-    buckets.set(k, b);
-  }
-  return [...buckets.entries()].sort((a, b) => a[0] - b[0]).map(([t, b]) => ({ t, v: b.sum / b.n }));
-}
-
-// chart draws the leading version as a filled line and, when there is one,
-// the runner-up as a thin dashed line on the same axes. The time axis spans
-// both series, so a version that just took the lead does not clip the
-// history of the one it replaced.
-function chart(main, other, win) {
+// chart draws the leading version as a filled line and the others as thin
+// lines on the same axes, each with its own dash. The time axis spans every
+// series, so a version that just took the lead does not clip the history of
+// the ones it replaced.
+function chart(series, win) {
   const W = 880, H = 220, L = 44, R = 12, T = 14, B = 30;
-  const pts = main.pts;
-  const all = other ? pts.concat(other.pts) : pts;
+  const pts = series[0].pts;
+  const all = series.flatMap((s) => s.pts);
   const x0 = Math.min(...all.map((p) => p.t)), x1 = Math.max(...all.map((p) => p.t));
   const sx = (t) => L + ((t - x0) / Math.max(1, x1 - x0)) * (W - L - R);
   const sy = (v) => T + (1 - v) * (H - T - B);
   const path = (ps) => ps.map((p, i) => `${i ? "L" : "M"}${sx(p.t).toFixed(1)},${sy(p.v).toFixed(1)}`).join("");
   const line = path(pts);
   const area = `${line}L${sx(pts[pts.length - 1].t).toFixed(1)},${sy(0)}L${sx(pts[0].t).toFixed(1)},${sy(0)}Z`;
-  const alt = other ? `<path class="line alt" d="${path(other.pts)}"/>` : "";
+  const alts = series.slice(1).map((s, i) => `<path class="line alt s${i + 1}" d="${path(s.pts)}"/>`).join("");
   const ticks = [0, 0.2, 0.4, 0.6, 0.8, 1].map((v) =>
     `<line class="axis" x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${L - 6}" y="${sy(v) + 4}" text-anchor="end">${pct(v)}</text>`).join("");
-  const labelFmt = win.bucket >= DAY
-    ? (t) => new Date(t).toLocaleDateString("en-US", { month: "short" })
-    : win.bucket >= 6 * HOUR
-      ? (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" })
-      : (t) => new Date(t).toLocaleTimeString("en-US", { hour: "numeric" });
-  // Labels at even intervals of time, not of points: runs bunch up around
-  // dispatches and thin out overnight, and the labels must not follow that.
-  const n = Math.min(6, all.length);
-  const xt = [];
-  for (let i = 0; i < n; i++) {
-    const t = x0 + ((x1 - x0) * i) / Math.max(1, n - 1);
-    xt.push(`<text x="${sx(t).toFixed(1)}" y="${H - 8}" text-anchor="middle">${labelFmt(t)}</text>`);
-  }
+  // The end labels sit at the plot's edges: aligned inward, not centred,
+  // so they are not cut off.
+  const xt = axisTicks(x0, x1, Math.min(6, new Set(all.map((p) => p.t)).size))
+    .map((k, i, ks) => {
+      const anchor = ks.length < 2 ? "middle" : i === 0 ? "start" : i === ks.length - 1 ? "end" : "middle";
+      return `<text x="${sx(k.t).toFixed(1)}" y="${H - 8}" text-anchor="${anchor}">${k.text}</text>`;
+    });
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", other
-    ? `share of nodes on ${main.version} and ${other.version} over time`
-    : `share of nodes on ${main.version} over time`);
-  const legend = (s, y) => `<text x="${W - R}" y="${y}" text-anchor="end">${s.version} · ${pct(s.pts[s.pts.length - 1].v, 1)}</text>`;
-  svg.innerHTML = `${ticks}<path class="area" d="${area}"/>${alt}<path class="line" d="${line}"/>${xt.join("")}` +
-    legend(main, T) + (other ? legend(other, T + 13) : "");
-  hoverable(svg, main, other, sx, sy, win, { W, H, L, R, T, B });
+  const names = series.map((s) => s.version);
+  svg.setAttribute("aria-label", `share of nodes on ${names.length > 1
+    ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0]} over time`);
+  svg.innerHTML = `${ticks}<path class="area" d="${area}"/>${alts}<path class="line" d="${line}"/>${xt.join("")}`;
+  hoverable(svg, series, sx, sy, win, { W, H, L, R, T, B });
   return svg;
+}
+
+// seriesLegend names each drawn version under the chart, with its line's
+// dash and its share in the latest crawl. A version that has since fallen
+// below the floor is folded into "other" there, so it has no share of its own.
+function seriesLegend(series) {
+  const ul = document.createElement("ul");
+  ul.className = "series";
+  series.forEach((s, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<svg viewBox="0 0 24 10" aria-hidden="true"><line class="line${i ? ` alt s${i}` : ""}" x1="1" x2="23" y1="5" y2="5"/></svg><span></span>`;
+    li.lastChild.textContent = `${s.version} · ${typeof s.now === "number" ? pct(s.now, 1) : "—"}`;
+    if (typeof s.now !== "number") li.title = "not reported by enough nodes in the latest crawl; counted in “other”";
+    ul.appendChild(li);
+  });
+  return ul;
 }
 
 // hoverable adds a read-out that follows the pointer: the nearest bucket's
 // time and the share of each drawn version at it. A transparent rectangle
 // over the plot takes the events, so the lines need no hit target; the
 // marker sits above it and ignores the pointer.
-function hoverable(svg, main, other, sx, sy, win, g) {
+function hoverable(svg, series, sx, sy, win, g) {
   const ns = "http://www.w3.org/2000/svg";
   const pad = document.createElementNS(ns, "rect");
   pad.setAttribute("x", g.L); pad.setAttribute("y", g.T);
@@ -374,16 +370,23 @@ function hoverable(svg, main, other, sx, sy, win, g) {
   mark.setAttribute("class", "hover");
   mark.style.pointerEvents = "none";
   mark.style.display = "none";
-  mark.innerHTML = `<line y1="${g.T}" y2="${g.H - g.B}"/><circle r="4"/><circle r="3" class="alt"/><text y="${g.H - g.B - 8}"></text>`;
-  const [line, dot, dot2, text] = mark.children;
+  mark.innerHTML = `<line y1="${g.T}" y2="${g.H - g.B}"/>` +
+    series.map((s, i) => (i ? `<circle r="3" class="alt"/>` : `<circle r="4"/>`)).join("") +
+    `<text y="${g.H - g.B - 8}"></text>`;
+  const line = mark.firstElementChild, text = mark.lastElementChild;
+  const dots = [...mark.querySelectorAll("circle")];
   const when = win.bucket >= DAY
     ? (t) => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" })
     : (t) => new Date(t).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric" });
-  // Every bucket either series has, so the guide can rest on a runner-up
-  // point from before the leader existed.
+  // Every bucket any series has, so the guide can rest on a point from
+  // before the leader existed. at.get(t)[i] is series i's share, if any.
   const at = new Map();
-  for (const p of main.pts) at.set(p.t, { main: p.v });
-  if (other) for (const p of other.pts) at.set(p.t, { ...(at.get(p.t) || {}), other: p.v });
+  series.forEach((s, i) => {
+    for (const p of s.pts) {
+      if (!at.has(p.t)) at.set(p.t, []);
+      at.get(p.t)[i] = p.v;
+    }
+  });
   const times = [...at.keys()].sort((a, b) => a - b);
   const show = (clientX) => {
     const box = svg.getBoundingClientRect();
@@ -393,16 +396,15 @@ function hoverable(svg, main, other, sx, sy, win, g) {
     const v = at.get(t);
     const px = sx(t);
     line.setAttribute("x1", px); line.setAttribute("x2", px);
-    dot.style.display = v.main === undefined ? "none" : "";
-    dot2.style.display = v.other === undefined ? "none" : "";
-    if (v.main !== undefined) { dot.setAttribute("cx", px); dot.setAttribute("cy", sy(v.main)); }
-    if (v.other !== undefined) { dot2.setAttribute("cx", px); dot2.setAttribute("cy", sy(v.other)); }
+    dots.forEach((dot, i) => {
+      dot.style.display = v[i] === undefined ? "none" : "";
+      if (v[i] !== undefined) { dot.setAttribute("cx", px); dot.setAttribute("cy", sy(v[i])); }
+    });
     const flip = px > g.W / 2;
     text.setAttribute("x", flip ? px - 8 : px + 8);
     text.setAttribute("text-anchor", flip ? "end" : "start");
     const parts = [when(t)];
-    if (v.main !== undefined) parts.push(`${main.version} ${pct(v.main, 1)}`);
-    if (other && v.other !== undefined) parts.push(`${other.version} ${pct(v.other, 1)}`);
+    series.forEach((s, i) => { if (v[i] !== undefined) parts.push(`${s.version} ${pct(v[i], 1)}`); });
     text.textContent = parts.join(" · ");
     mark.style.display = "";
   };

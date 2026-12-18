@@ -8,6 +8,8 @@ run*.log
 # Local page previews: data files copied next to the page
 /site/chains.json
 /site/*/
+# ...but the page's own fonts are part of the site
+!/site/fonts/
 
 # Go
 *.test

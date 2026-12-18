@@ -3,13 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>nodemap</title>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
+  <!-- Applies a saved theme before the page draws, so it never flashes the other one. -->
+  <script>try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+  <script type="module" src="theme.js"></script>
 </head>
 <body>
   <header class="top">
+    <div class="bar">
+      <a class="lockup" href="https://kunnandi.dev/" aria-label="Kunnandi map, part of kunnandi.dev">
+        <svg viewBox="0 0 6987 885" aria-hidden="true"><use href="lockup-map.svg#lockup"></use></svg>
+      </a>
+      <button class="theme-toggle" type="button" hidden>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+      </button>
+    </div>
     <div class="brand">
-      <span class="mark" aria-hidden="true">❄</span>
       <h1>nodemap</h1>
       <span class="badge badge-blue">public · aggregate</span>
     </div>
@@ -75,6 +88,15 @@
     <h2>Gathering data</h2>
     <p id="empty-why">The first crawl has not published yet. This page fills itself in once it has.</p>
   </section>
+
+  <footer class="bottom">
+    <p>Kunnandi · independent software</p>
+    <ul>
+      <li><a href="https://kunnandi.dev/">kunnandi.dev</a></li>
+      <li><a href="https://kunnandi.dev/about/">About</a></li>
+      <li><a href="https://github.com/ny4rl4th0t3p">github.com/ny4rl4th0t3p</a></li>
+    </ul>
+  </footer>
 
   <script type="module" src="app.js"></script>
 </body>

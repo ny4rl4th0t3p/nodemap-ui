@@ -45,11 +45,14 @@ jobs:
           # is checked there, not under site/.
           for page in site/index.html site/delist.html; do
             for ref in $(grep -oE '(src|href)="[^"]+"' "$page" | sed -E 's/^[a-z]+="//; s/"$//' | grep -vE '^(https?:|#|mailto:|\./$)'); do
+              ref="${ref%%#*}" # lockup-map.svg#lockup names a file and a symbol in it
               if [ "$ref" = "delist.asc" ]; then test -f instance/delist.asc; continue; fi
               test -f "site/$ref" || { echo "$page: missing asset $ref"; exit 1; }
             done
           done
-          for f in world.topo.json iso-a2.json app.js style.css takedown.html; do
+          for f in world.topo.json iso-a2.json app.js adoption.js asns.js theme.js tokens.css style.css lockup-map.svg takedown.html \
+            fonts/bricolage-grotesque-latin-wght-normal.woff2 fonts/source-serif-4-latin-wght-normal.woff2 \
+            fonts/jetbrains-mono-latin-wght-normal.woff2; do
             test -f "site/$f" || { echo "missing site/$f"; exit 1; }
           done
       - name: report atlas coverage (small territories are absent at 110m; informational)
@@ -64,6 +67,16 @@ jobs:
               "atlas features without an iso-a2 entry: "
               + ([$ids[] | select(. as $id | $vals | index($id) | not)] | join(" "))
           ' site/iso-a2.json
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: page data functions
+        run: node --test site/adoption.test.mjs site/asns.test.mjs
 
   tools:
     runs-on: ubuntu-latest
