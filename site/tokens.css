@@ -1,0 +1,46 @@
+/* Kunnandi colour tokens, copied from the main site's brand/tokens.css on 2026-12-18. Refresh the copy when the brand
+   changes; don't edit the colours here. Survey sheet: pale survey paper and Prussian ink, one verdigris accent. Dark
+   mode is the same sheet at night. */
+:root {
+  --paper: #eef2f5;
+  --sheet: #f7f9fb;
+  --grid: #dfe6ec;
+  --ink: #14243a;
+  --muted: #5a6b7f;
+  --rule: #c9d3dd;
+  --accent: #1f6f62;
+
+  /* Which icon the theme toggle shows: the mode it switches to. */
+  --sun: none;
+  --moon: block;
+  color-scheme: light;
+}
+
+/* Dark follows the system unless the toggle chose light, and always applies when it chose dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #0f1a29;
+    --sheet: #14223a;
+    --grid: #1a2a40;
+    --ink: #dde6ee;
+    --muted: #93a4b6;
+    --rule: #26374c;
+    --accent: #6cc3b0;
+    --sun: block;
+    --moon: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #0f1a29;
+  --sheet: #14223a;
+  --grid: #1a2a40;
+  --ink: #dde6ee;
+  --muted: #93a4b6;
+  --rule: #26374c;
+  --accent: #6cc3b0;
+  --sun: block;
+  --moon: none;
+  color-scheme: dark;
+}

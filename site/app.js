@@ -159,11 +159,11 @@ function pathFor(polygons) {
     splitAntimeridian(ring).map((piece) => `M${piece.map(project).join("L")}Z`).join("")).join("")).join("");
 }
 
+// shade mixes the accent into the sheet: 10% for the fewest nodes, all
+// accent for the most. Written with the colour variables, so the map follows
+// the theme when it changes, with no redraw.
 function shade(t) {
-  // light #e8eefb → deep #1e40af
-  const a = [232, 238, 251], b = [30, 64, 175];
-  const c = a.map((v, i) => Math.round(v + (b[i] - v) * t));
-  return `rgb(${c.join(",")})`;
+  return `color-mix(in oklab, var(--accent) ${(10 + 90 * t).toFixed(1)}%, var(--sheet))`;
 }
 
 function renderMap(cur, atlas, isoA2) {
@@ -179,7 +179,8 @@ function renderMap(cur, atlas, isoA2) {
     const count = code ? cur.countries[code] || 0 : 0;
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
     p.setAttribute("d", pathFor(c.polygons));
-    p.setAttribute("fill", count ? shade(Math.sqrt(count / max)) : "#f1f3f6");
+    if (count) p.style.fill = shade(Math.sqrt(count / max));
+    else p.setAttribute("class", "none");
     const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
     title.textContent = `${code ? countryName(code) : c.name || c.id}: ${fmt(count)} node${count === 1 ? "" : "s"}`;
     p.appendChild(title);
