@@ -1,41 +1,41 @@
 {
   "schema_version": 1,
   "chain": "cosmoshub-4",
-  "crawled_at": "2026-12-20T05:23:19.729394119Z",
+  "crawled_at": "2026-12-20T14:43:08.765427422Z",
   "public_nodes": 31,
-  "non_public_nodes": 494,
+  "non_public_nodes": 486,
   "countries": {
+    "AE": 1,
     "AT": 4,
     "AU": 4,
-    "BE": 1,
     "BG": 4,
     "BH": 1,
-    "CA": 20,
+    "CA": 21,
     "CH": 2,
-    "DE": 135,
+    "DE": 130,
     "ES": 1,
-    "FI": 70,
-    "FR": 26,
+    "FI": 66,
+    "FR": 25,
     "GB": 13,
     "HK": 11,
-    "IE": 6,
+    "IE": 7,
     "IN": 2,
     "IT": 2,
     "JP": 19,
-    "KR": 18,
-    "LT": 1,
+    "KR": 17,
+    "LT": 2,
     "LV": 2,
     "MC": 3,
     "MT": 1,
     "MX": 2,
     "NL": 24,
     "PA": 1,
-    "PL": 9,
+    "PL": 8,
     "PT": 1,
     "RO": 11,
     "RU": 6,
     "SE": 3,
-    "SG": 21,
+    "SG": 22,
     "TW": 2,
     "UA": 1,
     "US": 94,
@@ -45,88 +45,88 @@
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
-      "nodes": 143,
-      "share": 0.2723809523809524,
-      "connection_share": 0.43123336291038156
+      "nodes": 136,
+      "share": 0.26305609284332687,
+      "connection_share": 0.3914764788076386
     },
     {
       "asn": 16276,
       "org": "OVH SAS",
-      "nodes": 53,
-      "share": 0.10095238095238095,
-      "connection_share": 0.046362023070097604
+      "nodes": 51,
+      "share": 0.09864603481624758,
+      "connection_share": 0.04634373544480671
     },
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 40,
-      "share": 0.0761904761904762,
-      "connection_share": 0.09272404614019521
+      "nodes": 42,
+      "share": 0.08123791102514506,
+      "connection_share": 0.10060549604098742
     },
     {
       "asn": 20326,
       "org": "TeraSwitch Networks Inc.",
       "nodes": 19,
-      "share": 0.03619047619047619,
-      "connection_share": 0.029724933451641525
+      "share": 0.0367504835589942,
+      "connection_share": 0.030973451327433628
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
       "nodes": 19,
-      "share": 0.03619047619047619,
-      "connection_share": 0.04059449866903283
+      "share": 0.0367504835589942,
+      "connection_share": 0.040055891942244994
     },
     {
       "asn": 14618,
       "org": "Amazon.com, Inc.",
       "nodes": 16,
-      "share": 0.030476190476190476,
-      "connection_share": 0.021960958296362024
+      "share": 0.030947775628626693,
+      "connection_share": 0.02328830926874709
     },
     {
       "asn": 9009,
       "org": "M247 Europe SRL",
       "nodes": 13,
-      "share": 0.024761904761904763,
-      "connection_share": 0.033939662821650396
+      "share": 0.025145067698259187,
+      "connection_share": 0.034466697717745694
     },
     {
       "asn": 45102,
       "org": "Alibaba (US) Technology Co., Ltd.",
       "nodes": 11,
-      "share": 0.02095238095238095,
-      "connection_share": 0.006654835847382431
+      "share": 0.02127659574468085,
+      "connection_share": 0.007918025151374011
     },
     {
       "asn": 51167,
       "org": "Contabo GmbH",
       "nodes": 11,
-      "share": 0.02095238095238095,
-      "connection_share": 0.041259982253771074
+      "share": 0.02127659574468085,
+      "connection_share": 0.04285048905449464
     },
     {
       "asn": 396982,
       "org": "Google LLC",
       "nodes": 10,
-      "share": 0.01904761904761905,
-      "connection_share": 0.00865128660159716
+      "share": 0.019342359767891684,
+      "connection_share": 0.010246856078248719
     }
   ],
   "versions": {
-    "population": 525,
+    "population": 517,
     "shares": {
-      "0.38.22": 0.02095238095238095,
-      "0.38.25": 0.017142857142857144,
-      "0.38.26": 0.9485714285714286,
-      "other": 0.013333333333333334
+      "0.38.22": 0.02127659574468085,
+      "0.38.25": 0.017408123791102514,
+      "0.38.26": 0.9439071566731141,
+      "other": 0.017408123791102514
     }
   },
   "graph": {
-    "population": 525,
-    "largest_component_fraction": 0.9238095238095239,
+    "population": 517,
+    "largest_component_fraction": 0.9226305609284333,
     "top_n": 5,
-    "top_n_share": 0.2129547471162378
+    "top_n_share": 0.21937587331159758
   },
   "directory": [
     {
@@ -179,7 +179,7 @@
       "country": "JP",
       "asn": 17506,
       "as_org": "ARTERIA Networks Corporation",
-      "earliest_block_height": 33413456,
+      "earliest_block_height": 33419426,
       "tx_index": false,
       "catching_up": false
     },
@@ -233,7 +233,7 @@
       "country": "FI",
       "asn": 24940,
       "as_org": "Hetzner Online GmbH",
-      "earliest_block_height": 33413444,
+      "earliest_block_height": 33419417,
       "tx_index": true,
       "catching_up": false
     },
@@ -251,7 +251,7 @@
       "country": "US",
       "asn": 13335,
       "as_org": "Cloudflare, Inc.",
-      "earliest_block_height": 33618735,
+      "earliest_block_height": 32841442,
       "tx_index": true,
       "catching_up": false
     },
@@ -305,7 +305,7 @@
       "country": "DE",
       "asn": 24940,
       "as_org": "Hetzner Online GmbH",
-      "earliest_block_height": 31553263,
+      "earliest_block_height": 0,
       "tx_index": true,
       "catching_up": false
     },
