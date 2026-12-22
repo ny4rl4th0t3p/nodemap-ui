@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
   "chain": "dydx-mainnet-1",
-  "crawled_at": "2026-12-21T18:02:22.232108379Z",
+  "crawled_at": "2026-12-22T02:16:44.195942916Z",
   "public_nodes": 9,
   "non_public_nodes": 120,
   "countries": {
     "AU": 1,
-    "DE": 27,
+    "DE": 26,
     "ES": 1,
     "FI": 10,
-    "FR": 7,
+    "FR": 8,
     "GB": 1,
     "HK": 1,
     "IE": 3,
-    "JP": 47,
-    "KR": 4,
+    "JP": 51,
+    "KR": 3,
     "NL": 3,
-    "SG": 9,
-    "US": 14
+    "SG": 7,
+    "US": 13
   },
   "asns": [
     {
@@ -25,63 +25,63 @@
       "org": "Amazon.com, Inc.",
       "nodes": 31,
       "share": 0.24031007751937986,
-      "connection_share": 0.12280701754385964
+      "connection_share": 0.13620071684587814
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
       "nodes": 21,
       "share": 0.16279069767441862,
-      "connection_share": 0.33157894736842103
+      "connection_share": 0.3172043010752688
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
       "nodes": 17,
       "share": 0.13178294573643412,
-      "connection_share": 0.06842105263157895
+      "connection_share": 0.06630824372759857
     },
     {
       "asn": 16276,
       "org": "OVH SAS",
-      "nodes": 13,
-      "share": 0.10077519379844961,
-      "connection_share": 0.043859649122807015
+      "nodes": 12,
+      "share": 0.09302325581395349,
+      "connection_share": 0.043010752688172046
     },
     {
       "asn": 396356,
       "org": "Latitude.sh",
-      "nodes": 7,
-      "share": 0.05426356589147287,
-      "connection_share": 0.07368421052631578
+      "nodes": 9,
+      "share": 0.06976744186046512,
+      "connection_share": 0.07168458781362007
     },
     {
       "asn": 14618,
       "org": "Amazon.com, Inc.",
-      "nodes": 6,
-      "share": 0.046511627906976744,
-      "connection_share": 0.012280701754385965
+      "nodes": 5,
+      "share": 0.03875968992248062,
+      "connection_share": 0.008960573476702509
     },
     {
       "asn": 206264,
       "org": "Amarutu Technology Ltd",
       "nodes": 5,
       "share": 0.03875968992248062,
-      "connection_share": 0.014035087719298246
+      "connection_share": 0.014336917562724014
     }
   ],
   "versions": {
     "population": 129,
     "shares": {
-      "0.38.5": 0.9844961240310077,
-      "other": 0.015503875968992248
+      "0.38.5": 0.9767441860465116,
+      "other": 0.023255813953488372
     }
   },
   "graph": {
     "population": 129,
     "largest_component_fraction": 0.9844961240310077,
     "top_n": 5,
-    "top_n_share": 0.5421052631578948
+    "top_n_share": 0.5716845878136201
   },
   "directory": [
     {
