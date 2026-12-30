@@ -1,24 +1,24 @@
 {
   "schema_version": 1,
   "chain": "dydx-mainnet-1",
-  "crawled_at": "2026-12-30T16:21:02.92347726Z",
+  "crawled_at": "2026-12-30T22:17:30.073629288Z",
   "public_nodes": 9,
   "non_public_nodes": 124,
   "countries": {
     "AU": 1,
-    "DE": 28,
+    "DE": 26,
     "ES": 1,
-    "FI": 6,
+    "FI": 9,
     "FR": 8,
     "GB": 1,
     "HK": 1,
     "IE": 2,
-    "JP": 55,
+    "JP": 52,
     "KR": 5,
     "NL": 4,
     "PL": 1,
-    "SG": 6,
-    "US": 13
+    "SG": 7,
+    "US": 14
   },
   "asns": [
     {
@@ -26,63 +26,56 @@
       "org": "Amazon.com, Inc.",
       "nodes": 29,
       "share": 0.21804511278195488,
-      "connection_share": 0.1384083044982699
+      "connection_share": 0.13355048859934854
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
       "nodes": 20,
       "share": 0.15037593984962405,
-      "connection_share": 0.31141868512110726
+      "connection_share": 0.31758957654723124
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
-      "nodes": 17,
-      "share": 0.12781954887218044,
-      "connection_share": 0.050173010380622836
+      "nodes": 18,
+      "share": 0.13533834586466165,
+      "connection_share": 0.06026058631921824
     },
     {
       "asn": 16276,
       "org": "OVH SAS",
       "nodes": 13,
       "share": 0.09774436090225563,
-      "connection_share": 0.04325259515570934
+      "connection_share": 0.04723127035830619
     },
     {
       "asn": 396356,
       "org": "Latitude.sh",
-      "nodes": 11,
-      "share": 0.08270676691729323,
-      "connection_share": 0.0847750865051903
+      "nodes": 8,
+      "share": 0.06015037593984962,
+      "connection_share": 0.0749185667752443
     },
     {
       "asn": 206264,
       "org": "Amarutu Technology Ltd",
-      "nodes": 6,
-      "share": 0.045112781954887216,
-      "connection_share": 0.010380622837370242
-    },
-    {
-      "asn": 20473,
-      "org": "The Constant Company, LLC",
-      "nodes": 5,
-      "share": 0.03759398496240601,
-      "connection_share": 0.00865051903114187
+      "nodes": 7,
+      "share": 0.05263157894736842,
+      "connection_share": 0.016286644951140065
     }
   ],
   "versions": {
     "population": 133,
     "shares": {
-      "0.38.5": 0.9849624060150376,
-      "other": 0.015037593984962405
+      "0.38.5": 0.9924812030075187,
+      "other": 0.007518796992481203
     }
   },
   "graph": {
     "population": 133,
     "largest_component_fraction": 0.9849624060150376,
     "top_n": 5,
-    "top_n_share": 0.5813148788927336
+    "top_n_share": 0.5570032573289903
   },
   "directory": [
     {
