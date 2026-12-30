@@ -1,26 +1,25 @@
 {
   "schema_version": 1,
   "chain": "injective-1",
-  "crawled_at": "2026-12-30T06:56:21.84906639Z",
-  "public_nodes": 18,
-  "non_public_nodes": 266,
+  "crawled_at": "2026-12-30T16:21:58.064840495Z",
+  "public_nodes": 17,
+  "non_public_nodes": 267,
   "countries": {
     "BE": 1,
     "CA": 5,
-    "DE": 59,
-    "FI": 24,
+    "DE": 62,
+    "FI": 20,
     "FR": 21,
-    "GB": 5,
+    "GB": 8,
     "HK": 9,
     "IE": 3,
     "JP": 76,
-    "KR": 11,
+    "KR": 12,
     "MX": 1,
     "NL": 1,
-    "PL": 1,
-    "SG": 13,
+    "SG": 12,
     "SY": 1,
-    "US": 52
+    "US": 51
   },
   "asns": [
     {
@@ -28,70 +27,70 @@
       "org": "OVH SAS",
       "nodes": 49,
       "share": 0.17253521126760563,
-      "connection_share": 0.2605
+      "connection_share": 0.25664621676891614
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
-      "nodes": 42,
-      "share": 0.14788732394366197,
-      "connection_share": 0.2685
+      "nodes": 37,
+      "share": 0.13028169014084506,
+      "connection_share": 0.2684049079754601
     },
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 32,
-      "share": 0.11267605633802817,
-      "connection_share": 0.0435
+      "nodes": 33,
+      "share": 0.11619718309859155,
+      "connection_share": 0.04447852760736196
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
-      "nodes": 29,
-      "share": 0.10211267605633803,
-      "connection_share": 0.0575
+      "nodes": 31,
+      "share": 0.10915492957746478,
+      "connection_share": 0.06134969325153374
     },
     {
       "asn": 20326,
       "org": "TeraSwitch Networks Inc.",
-      "nodes": 26,
-      "share": 0.09154929577464789,
-      "connection_share": 0.044
+      "nodes": 25,
+      "share": 0.0880281690140845,
+      "connection_share": 0.03885480572597137
     },
     {
       "asn": 210162,
       "org": "UAB Cherry Servers",
-      "nodes": 16,
-      "share": 0.056338028169014086,
-      "connection_share": 0.029
+      "nodes": 15,
+      "share": 0.0528169014084507,
+      "connection_share": 0.028629856850715747
     },
     {
       "asn": 3786,
       "org": "LG DACOM Corporation",
-      "nodes": 8,
-      "share": 0.028169014084507043,
-      "connection_share": 0.0125
-    },
-    {
-      "asn": 14618,
-      "org": "Amazon.com, Inc.",
-      "nodes": 8,
-      "share": 0.028169014084507043,
-      "connection_share": 0.008
+      "nodes": 9,
+      "share": 0.03169014084507042,
+      "connection_share": 0.013292433537832311
     },
     {
       "asn": 396982,
       "org": "Google LLC",
       "nodes": 8,
       "share": 0.028169014084507043,
-      "connection_share": 0.007
+      "connection_share": 0.007157464212678937
     },
     {
-      "asn": 396356,
-      "org": "Latitude.sh",
+      "asn": 963,
+      "org": "N963",
       "nodes": 7,
       "share": 0.02464788732394366,
-      "connection_share": 0.047
+      "connection_share": 0.014314928425357873
+    },
+    {
+      "asn": 14618,
+      "org": "Amazon.com, Inc.",
+      "nodes": 7,
+      "share": 0.02464788732394366,
+      "connection_share": 0.007668711656441718
     }
   ],
   "versions": {
@@ -103,9 +102,9 @@
   },
   "graph": {
     "population": 284,
-    "largest_component_fraction": 0.9190140845070423,
+    "largest_component_fraction": 0.9154929577464789,
     "top_n": 5,
-    "top_n_share": 0.195
+    "top_n_share": 0.19478527607361965
   },
   "directory": [
     {
@@ -140,7 +139,7 @@
       "country": "CA",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 198036911,
+      "earliest_block_height": 198093474,
       "tx_index": true,
       "catching_up": false
     },
@@ -152,15 +151,6 @@
       "earliest_block_height": 176112646,
       "tx_index": true,
       "catching_up": false
-    },
-    {
-      "endpoint": "http://162.55.28.144:26657",
-      "country": "DE",
-      "asn": 24940,
-      "as_org": "Hetzner Online GmbH",
-      "earliest_block_height": 1,
-      "tx_index": true,
-      "catching_up": true
     },
     {
       "endpoint": "http://178.249.213.216:26657",
@@ -257,7 +247,7 @@
       "country": "US",
       "asn": 13335,
       "as_org": "Cloudflare, Inc.",
-      "earliest_block_height": 196520293,
+      "earliest_block_height": 196532322,
       "tx_index": true,
       "catching_up": false
     }
