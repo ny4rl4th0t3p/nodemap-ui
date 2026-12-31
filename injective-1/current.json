@@ -1,110 +1,110 @@
 {
   "schema_version": 1,
   "chain": "injective-1",
-  "crawled_at": "2026-12-31T06:58:01.362672696Z",
+  "crawled_at": "2026-12-31T16:35:56.93916962Z",
   "public_nodes": 17,
-  "non_public_nodes": 261,
+  "non_public_nodes": 265,
   "countries": {
     "BE": 1,
-    "CA": 5,
-    "DE": 62,
-    "FI": 22,
+    "CA": 6,
+    "DE": 64,
+    "FI": 19,
     "FR": 22,
     "GB": 6,
     "HK": 8,
-    "IE": 3,
-    "JP": 75,
+    "IE": 4,
+    "JP": 77,
     "KR": 10,
     "MX": 1,
     "NL": 1,
-    "SG": 15,
+    "SG": 13,
     "SY": 1,
-    "US": 45
+    "US": 48
   },
   "asns": [
     {
       "asn": 16276,
       "org": "OVH SAS",
       "nodes": 51,
-      "share": 0.18345323741007194,
-      "connection_share": 0.26068821689259647
+      "share": 0.18085106382978725,
+      "connection_share": 0.2557651991614256
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
-      "nodes": 40,
-      "share": 0.14388489208633093,
-      "connection_share": 0.2591240875912409
+      "nodes": 36,
+      "share": 0.1276595744680851,
+      "connection_share": 0.2641509433962264
     },
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 32,
-      "share": 0.11510791366906475,
-      "connection_share": 0.045881126173096975
+      "nodes": 34,
+      "share": 0.12056737588652482,
+      "connection_share": 0.0440251572327044
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
-      "nodes": 28,
-      "share": 0.10071942446043165,
-      "connection_share": 0.05735140771637122
+      "nodes": 31,
+      "share": 0.1099290780141844,
+      "connection_share": 0.06656184486373165
     },
     {
       "asn": 20326,
       "org": "TeraSwitch Networks Inc.",
-      "nodes": 21,
-      "share": 0.07553956834532374,
-      "connection_share": 0.038060479666319084
+      "nodes": 24,
+      "share": 0.0851063829787234,
+      "connection_share": 0.03878406708595388
     },
     {
       "asn": 210162,
       "org": "UAB Cherry Servers",
-      "nodes": 15,
-      "share": 0.0539568345323741,
-      "connection_share": 0.027632950990615225
+      "nodes": 17,
+      "share": 0.06028368794326241,
+      "connection_share": 0.029350104821802937
     },
     {
       "asn": 396982,
       "org": "Google LLC",
-      "nodes": 9,
-      "share": 0.03237410071942446,
-      "connection_share": 0.006777893639207508
+      "nodes": 8,
+      "share": 0.028368794326241134,
+      "connection_share": 0.007861635220125786
+    },
+    {
+      "asn": 963,
+      "org": "N963",
+      "nodes": 7,
+      "share": 0.024822695035460994,
+      "connection_share": 0.014150943396226415
     },
     {
       "asn": 3786,
       "org": "LG DACOM Corporation",
       "nodes": 7,
-      "share": 0.025179856115107913,
-      "connection_share": 0.01251303441084463
+      "share": 0.024822695035460994,
+      "connection_share": 0.012578616352201259
     },
     {
       "asn": 14618,
       "org": "Amazon.com, Inc.",
       "nodes": 7,
-      "share": 0.025179856115107913,
-      "connection_share": 0.008342022940563087
-    },
-    {
-      "asn": 132203,
-      "org": "Shenzhen Tencent Computer Systems Company Limited",
-      "nodes": 7,
-      "share": 0.025179856115107913,
-      "connection_share": 0.013034410844629822
+      "share": 0.024822695035460994,
+      "connection_share": 0.008385744234800839
     }
   ],
   "versions": {
-    "population": 278,
+    "population": 282,
     "shares": {
-      "1.0.1": 0.9892086330935251,
-      "other": 0.01079136690647482
+      "1.0.1": 0.9893617021276596,
+      "other": 0.010638297872340425
     }
   },
   "graph": {
-    "population": 278,
-    "largest_component_fraction": 0.9244604316546763,
+    "population": 282,
+    "largest_component_fraction": 0.9113475177304965,
     "top_n": 5,
-    "top_n_share": 0.19708029197080293
+    "top_n_share": 0.18553459119496854
   },
   "directory": [
     {
@@ -139,7 +139,7 @@
       "country": "CA",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 198181039,
+      "earliest_block_height": 198238683,
       "tx_index": true,
       "catching_up": false
     },
