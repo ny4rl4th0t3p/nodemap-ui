@@ -1,110 +1,110 @@
 {
   "schema_version": 1,
   "chain": "injective-1",
-  "crawled_at": "2026-12-30T22:18:26.019857865Z",
+  "crawled_at": "2026-12-31T06:58:01.362672696Z",
   "public_nodes": 17,
-  "non_public_nodes": 265,
+  "non_public_nodes": 261,
   "countries": {
     "BE": 1,
     "CA": 5,
     "DE": 62,
-    "FI": 21,
-    "FR": 20,
-    "GB": 8,
-    "HK": 9,
-    "IE": 5,
-    "JP": 76,
+    "FI": 22,
+    "FR": 22,
+    "GB": 6,
+    "HK": 8,
+    "IE": 3,
+    "JP": 75,
     "KR": 10,
     "MX": 1,
     "NL": 1,
-    "SG": 13,
+    "SG": 15,
     "SY": 1,
-    "US": 48
+    "US": 45
   },
   "asns": [
     {
       "asn": 16276,
       "org": "OVH SAS",
-      "nodes": 48,
-      "share": 0.1702127659574468,
-      "connection_share": 0.25301204819277107
+      "nodes": 51,
+      "share": 0.18345323741007194,
+      "connection_share": 0.26068821689259647
     },
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
-      "nodes": 38,
-      "share": 0.1347517730496454,
-      "connection_share": 0.267570281124498
+      "nodes": 40,
+      "share": 0.14388489208633093,
+      "connection_share": 0.2591240875912409
     },
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 36,
-      "share": 0.1276595744680851,
-      "connection_share": 0.04618473895582329
+      "nodes": 32,
+      "share": 0.11510791366906475,
+      "connection_share": 0.045881126173096975
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
-      "nodes": 30,
-      "share": 0.10638297872340426,
-      "connection_share": 0.05823293172690763
+      "nodes": 28,
+      "share": 0.10071942446043165,
+      "connection_share": 0.05735140771637122
     },
     {
       "asn": 20326,
       "org": "TeraSwitch Networks Inc.",
-      "nodes": 23,
-      "share": 0.08156028368794327,
-      "connection_share": 0.0356425702811245
+      "nodes": 21,
+      "share": 0.07553956834532374,
+      "connection_share": 0.038060479666319084
     },
     {
       "asn": 210162,
       "org": "UAB Cherry Servers",
-      "nodes": 16,
-      "share": 0.05673758865248227,
-      "connection_share": 0.028112449799196786
+      "nodes": 15,
+      "share": 0.0539568345323741,
+      "connection_share": 0.027632950990615225
     },
     {
       "asn": 396982,
       "org": "Google LLC",
       "nodes": 9,
-      "share": 0.031914893617021274,
-      "connection_share": 0.007028112449799197
-    },
-    {
-      "asn": 14618,
-      "org": "Amazon.com, Inc.",
-      "nodes": 8,
-      "share": 0.028368794326241134,
-      "connection_share": 0.008032128514056224
+      "share": 0.03237410071942446,
+      "connection_share": 0.006777893639207508
     },
     {
       "asn": 3786,
       "org": "LG DACOM Corporation",
       "nodes": 7,
-      "share": 0.024822695035460994,
-      "connection_share": 0.01355421686746988
+      "share": 0.025179856115107913,
+      "connection_share": 0.01251303441084463
     },
     {
-      "asn": 396356,
-      "org": "Latitude.sh",
+      "asn": 14618,
+      "org": "Amazon.com, Inc.",
       "nodes": 7,
-      "share": 0.024822695035460994,
-      "connection_share": 0.045180722891566265
+      "share": 0.025179856115107913,
+      "connection_share": 0.008342022940563087
+    },
+    {
+      "asn": 132203,
+      "org": "Shenzhen Tencent Computer Systems Company Limited",
+      "nodes": 7,
+      "share": 0.025179856115107913,
+      "connection_share": 0.013034410844629822
     }
   ],
   "versions": {
-    "population": 282,
+    "population": 278,
     "shares": {
-      "1.0.1": 0.9858156028368794,
-      "other": 0.014184397163120567
+      "1.0.1": 0.9892086330935251,
+      "other": 0.01079136690647482
     }
   },
   "graph": {
-    "population": 282,
-    "largest_component_fraction": 0.9113475177304965,
+    "population": 278,
+    "largest_component_fraction": 0.9244604316546763,
     "top_n": 5,
-    "top_n_share": 0.19578313253012047
+    "top_n_share": 0.19708029197080293
   },
   "directory": [
     {
@@ -139,7 +139,7 @@
       "country": "CA",
       "asn": 16276,
       "as_org": "OVH SAS",
-      "earliest_block_height": 198129169,
+      "earliest_block_height": 198181039,
       "tx_index": true,
       "catching_up": false
     },
