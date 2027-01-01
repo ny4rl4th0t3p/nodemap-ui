@@ -1,129 +1,129 @@
 {
   "schema_version": 1,
   "chain": "celestia",
-  "crawled_at": "2027-01-01T12:59:31.810568587Z",
-  "public_nodes": 19,
-  "non_public_nodes": 242,
+  "crawled_at": "2027-01-01T22:21:37.854632671Z",
+  "public_nodes": 20,
+  "non_public_nodes": 235,
   "countries": {
     "AT": 2,
     "AU": 2,
     "CA": 6,
     "CH": 2,
     "CL": 1,
-    "DE": 44,
+    "DE": 47,
     "ES": 1,
-    "FI": 35,
+    "FI": 36,
     "FR": 20,
-    "GB": 8,
+    "GB": 7,
     "HK": 4,
-    "IE": 6,
+    "IE": 5,
     "IL": 1,
     "IN": 2,
-    "JP": 16,
-    "KR": 11,
+    "JP": 14,
+    "KR": 10,
     "LT": 1,
     "LV": 1,
     "NL": 7,
-    "NO": 1,
+    "NO": 2,
     "PL": 6,
     "PT": 1,
-    "RO": 6,
+    "RO": 5,
     "RU": 2,
     "SE": 1,
-    "SG": 23,
+    "SG": 20,
     "SI": 2,
     "TR": 1,
     "TW": 1,
     "UA": 1,
-    "US": 39,
-    "VN": 3,
+    "US": 38,
+    "VN": 2,
     "ZA": 3
   },
   "asns": [
     {
       "asn": 24940,
       "org": "Hetzner Online GmbH",
-      "nodes": 53,
-      "share": 0.20306513409961685,
-      "connection_share": 0.3298774740810556
+      "nodes": 56,
+      "share": 0.2196078431372549,
+      "connection_share": 0.3424408014571949
     },
     {
       "asn": 16509,
       "org": "Amazon.com, Inc.",
-      "nodes": 34,
-      "share": 0.13026819923371646,
-      "connection_share": 0.0471253534401508
+      "nodes": 31,
+      "share": 0.12156862745098039,
+      "connection_share": 0.040983606557377046
     },
     {
       "asn": 395201,
       "org": "Allnodes Inc",
       "nodes": 15,
-      "share": 0.05747126436781609,
-      "connection_share": 0.049010367577756835
-    },
-    {
-      "asn": 16276,
-      "org": "OVH SAS",
-      "nodes": 11,
-      "share": 0.0421455938697318,
-      "connection_share": 0.016022620169651274
+      "share": 0.058823529411764705,
+      "connection_share": 0.04918032786885246
     },
     {
       "asn": 12876,
       "org": "Scaleway SAS",
       "nodes": 10,
-      "share": 0.038314176245210725,
-      "connection_share": 0.11215834118755891
+      "share": 0.0392156862745098,
+      "connection_share": 0.11156648451730419
+    },
+    {
+      "asn": 16276,
+      "org": "OVH SAS",
+      "nodes": 10,
+      "share": 0.0392156862745098,
+      "connection_share": 0.015938069216757743
     },
     {
       "asn": 29066,
       "org": "velia.net Internetdienste GmbH",
-      "nodes": 9,
-      "share": 0.034482758620689655,
-      "connection_share": 0.013195098963242224
+      "nodes": 10,
+      "share": 0.0392156862745098,
+      "connection_share": 0.014571948998178506
     },
     {
       "asn": 46475,
       "org": "Limestone Networks, Inc.",
       "nodes": 7,
-      "share": 0.02681992337164751,
-      "connection_share": 0.00706880301602262
-    },
-    {
-      "asn": 63023,
-      "org": "GTHost",
-      "nodes": 7,
-      "share": 0.02681992337164751,
-      "connection_share": 0.03345900094250707
-    },
-    {
-      "asn": 132203,
-      "org": "Shenzhen Tencent Computer Systems Company Limited",
-      "nodes": 7,
-      "share": 0.02681992337164751,
-      "connection_share": 0.00471253534401508
+      "share": 0.027450980392156862,
+      "connection_share": 0.007285974499089253
     },
     {
       "asn": 7979,
       "org": "Servers.com, Inc.",
       "nodes": 6,
-      "share": 0.022988505747126436,
-      "connection_share": 0.010838831291234684
+      "share": 0.023529411764705882,
+      "connection_share": 0.01092896174863388
+    },
+    {
+      "asn": 14618,
+      "org": "Amazon.com, Inc.",
+      "nodes": 6,
+      "share": 0.023529411764705882,
+      "connection_share": 0.007285974499089253
+    },
+    {
+      "asn": 63023,
+      "org": "GTHost",
+      "nodes": 6,
+      "share": 0.023529411764705882,
+      "connection_share": 0.03233151183970856
     }
   ],
   "versions": {
-    "population": 261,
+    "population": 255,
     "shares": {
-      "0.38.17": 0.39846743295019155,
-      "0.38.17-celestia-app.11.0.3": 0.5900383141762452,
-      "other": 0.011494252873563218
+      "0.38.17": 0.396078431372549,
+      "0.38.17-celestia-app.11.0.3": 0.592156862745098,
+      "other": 0.011764705882352941
     }
   },
   "graph": {
-    "population": 261,
-    "largest_component_fraction": 0.9923371647509579,
+    "population": 255,
+    "largest_component_fraction": 0.9921568627450981,
     "top_n": 5,
-    "top_n_share": 0.2521206409048068
+    "top_n_share": 0.2395264116575592
   },
   "directory": [
     {
@@ -149,7 +149,7 @@
       "country": "FR",
       "asn": 12876,
       "as_org": "Scaleway SAS",
-      "earliest_block_height": 17345206,
+      "earliest_block_height": 17357148,
       "tx_index": false,
       "catching_up": false
     },
@@ -172,11 +172,20 @@
       "catching_up": false
     },
     {
+      "endpoint": "https://celestia-rpc.noders.services",
+      "country": "FI",
+      "asn": 24940,
+      "as_org": "Hetzner Online GmbH",
+      "earliest_block_height": 15604371,
+      "tx_index": false,
+      "catching_up": false
+    },
+    {
       "endpoint": "https://celestia-rpc.polkachu.com:443",
       "country": "FI",
       "asn": 24940,
       "as_org": "Hetzner Online GmbH",
-      "earliest_block_height": 16748204,
+      "earliest_block_height": 16760148,
       "tx_index": true,
       "catching_up": false
     },
@@ -185,7 +194,7 @@
       "country": "CA",
       "asn": 13335,
       "as_org": "Cloudflare, Inc.",
-      "earliest_block_height": 17345203,
+      "earliest_block_height": 17357147,
       "tx_index": true,
       "catching_up": false
     },
@@ -248,7 +257,7 @@
       "country": "DE",
       "asn": 24940,
       "as_org": "Hetzner Online GmbH",
-      "earliest_block_height": 17298204,
+      "earliest_block_height": 17310148,
       "tx_index": true,
       "catching_up": false
     },
@@ -257,7 +266,7 @@
       "country": "DE",
       "asn": 207252,
       "as_org": "Felix Gassan",
-      "earliest_block_height": 17312203,
+      "earliest_block_height": 17324147,
       "tx_index": true,
       "catching_up": false
     },
@@ -266,7 +275,7 @@
       "country": "DE",
       "asn": 24961,
       "as_org": "WIIT AG",
-      "earliest_block_height": 17345203,
+      "earliest_block_height": 17357147,
       "tx_index": true,
       "catching_up": false
     },
@@ -275,7 +284,7 @@
       "country": "FR",
       "asn": 12876,
       "as_org": "Scaleway SAS",
-      "earliest_block_height": 17345203,
+      "earliest_block_height": 17357147,
       "tx_index": false,
       "catching_up": false
     }
